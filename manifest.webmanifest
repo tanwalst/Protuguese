@@ -1,0 +1,14 @@
+{
+  "name": "Português – 3,000 Brazilian Portuguese words",
+  "short_name": "Português",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F3F6F2",
+  "theme_color": "#0B6B3A",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-180.png", "sizes": "180x180", "type": "image/png"}
+  ]
+}
