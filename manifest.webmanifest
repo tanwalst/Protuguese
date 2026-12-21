@@ -1,6 +1,7 @@
 {
-  "name": "Português – 3,000 Brazilian Portuguese words",
-  "short_name": "Português",
+  "name": "Português/English Flashcards",
+  "short_name": "Flashcards",
+  "description": "3000 common verbs, adjectives and nouns",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

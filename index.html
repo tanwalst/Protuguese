@@ -2,58 +2,59 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Portuguese flashcards</title>
-<meta name="claude:search" content="A Brazilian Portuguese vocabulary study app with 3,000 words: 1,000 nouns, adjectives and verbs. You quiz yourself with four answer choices, flip through flashcards, or search the word list, and words you miss come back more often. It looks like a printed flashcard set: green Portuguese fronts with a Brazilian flag and blue English backs with a US flag. Also called a vocab trainer, multiple-choice quiz or spaced-repetition deck.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Português/English Flashcards</title>
+<meta name="claude:search" content="A two-way vocabulary study app for Brazilian Portuguese and English with 3,000 common verbs, adjectives and nouns. English speakers learn Portuguese and Portuguese speakers learn English, each with menus in their own language: multiple-choice quizzes, flip flashcards and a searchable word list, with words you miss coming back more often. It looks like a printed flashcard set, with green Portuguese sides and a Brazilian flag and blue English sides and a US flag.">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Português">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Flashcards">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#0B6B3A">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-<style>
-@font-face{font-family:"Fira Sans";font-style:normal;font-weight:400;font-display:swap;src:url(FiraSans-Regular.woff2) format("woff2")}
+<style>@font-face{font-family:"Fira Sans";font-style:normal;font-weight:400;font-display:swap;src:url(FiraSans-Regular.woff2) format("woff2")}
 @font-face{font-family:"Fira Sans";font-style:italic;font-weight:400;font-display:swap;src:url(FiraSans-Italic.woff2) format("woff2")}
 @font-face{font-family:"Fira Sans";font-style:normal;font-weight:500;font-display:swap;src:url(FiraSans-Medium.woff2) format("woff2")}
 @font-face{font-family:"Fira Sans";font-style:italic;font-weight:500;font-display:swap;src:url(FiraSans-MediumItalic.woff2) format("woff2")}
 @font-face{font-family:"Fira Sans";font-style:normal;font-weight:600;font-display:swap;src:url(FiraSans-SemiBold.woff2) format("woff2")}
 @font-face{font-family:"Fira Sans";font-style:normal;font-weight:700;font-display:swap;src:url(FiraSans-Bold.woff2) format("woff2")}
-
-:root{color-scheme:light dark;--g:#0B6B3A;--gd:#08502B;--gt:light-dark(#E8F4EC,#12301F);--b:#123B7A;--bd:#0E2F66;--bt:light-dark(#E9EFF9,#14223A);--bg:light-dark(#F3F6F2,#0C1410);--card:light-dark(#fff,#111C16);--ink:light-dark(#14201A,#E7EFE9);--mut:light-dark(#5B6B62,#9FB2A7);--line:light-dark(#D5DED8,#2A3A31);--red:#C0392B;--gold:#F2C200}
+</style>
+<style>
+:root{color-scheme:light dark;--g:#0B6B3A;--gl:light-dark(#0B6B3A,#3FC47A);--gt:light-dark(#E8F4EC,#12301F);--b:#123B7A;--bl:light-dark(#1A4FA3,#7FAEFF);--bd:light-dark(#0E2F66,#A9C6FF);--bt:light-dark(#E9EFF9,#14223A);--bg:light-dark(#F3F6F2,#0C1410);--card:light-dark(#fff,#111C16);--ink:light-dark(#14201A,#F2F5F3);--mut:light-dark(#5B6B62,#9FB2A7);--line:light-dark(#D5DED8,#2A3A31);--red:#D0453A;--gold:#F2C200}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Fira Sans",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;min-height:44px}
-button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .wrap{max-width:720px;margin:0 auto;padding:16px 16px calc(32px + env(safe-area-inset-bottom))}
-.hl{color:var(--g);font-weight:700}
-.en .hl{color:var(--b);font-weight:700}
+.hl{color:var(--gl);font-weight:700}
+.hle{color:var(--bl);font-weight:700}
 .hidden{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <style>
-header{background:var(--g);color:#fff}
-header{padding-top:env(safe-area-inset-top)}
-header .wrap{display:flex;align-items:center;gap:12px;padding-top:14px;padding-bottom:14px}
-header h1{margin:0;font-size:22px;line-height:1.1;font-weight:700;flex:1}
-header h1 small{display:block;font-size:13px;font-weight:400;opacity:.85}
-header button{color:#fff;font-weight:600;padding:0 14px;border-radius:22px;background:rgba(255,255,255,.16)}
-header svg{flex:none}
+header{background:var(--g);color:#fff;padding-top:env(safe-area-inset-top)}
+header .wrap{display:flex;align-items:center;gap:12px;padding-top:16px;padding-bottom:16px}
+header h1{margin:0;font-size:clamp(17px,4.8vw,21px);line-height:1.15;font-weight:700;flex:1}
+header h1 small{display:block;font-size:13px;font-weight:400;opacity:.9;margin-top:2px}
+header .hb{color:#fff;font-weight:600;padding:0 12px;min-width:44px;border-radius:22px;background:rgba(255,255,255,.16);font-size:14px;flex:none}
+header img{flex:none;border-radius:9px;box-shadow:0 1px 3px rgba(0,0,0,.3)}
 </style>
 <header><div class="wrap">
-<svg id="hflag" width="42" height="30" viewBox="0 0 42 30" aria-hidden="true"></svg>
-<h1>Português<small>3,000 Brazilian Portuguese words</small></h1>
-<button id="homeBtn" class="hidden" type="button">Home</button>
+<img id="hflag" src="icon-192.png" width="40" height="40" alt="">
+<h1>Português/English Flashcards<small id="subtitle">3000 common verbs, adjectives and nouns</small></h1>
+<button id="homeBtn" class="hb hidden" type="button">Home</button>
+<button id="langBtn" class="hb hidden" type="button" aria-label="Change language">PT</button>
 </div></header>
 
 <style>
 .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:16px}
 .panel h2{margin:0 0 10px;font-size:17px;font-weight:600}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.st b{display:block;font-size:28px;line-height:1.1;color:var(--g)}
+.st b{display:block;font-size:28px;line-height:1.1;color:var(--gl)}
 .st span{font-size:13px;color:var(--mut)}
 .bar{height:8px;border-radius:4px;background:var(--gt);margin-top:6px;overflow:hidden;display:flex}
 .bar i{display:block;height:100%}
@@ -65,78 +66,116 @@ header svg{flex:none}
 .big{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 .big button{flex:1 1 140px;min-height:54px;border-radius:14px;font-weight:600;font-size:17px}
 .pri{background:var(--g);color:#fff}
-.sec{background:var(--bd);color:#fff}
+.sec{background:#0E2F66;color:#fff}
 .ter{background:var(--card);border:1.5px solid var(--line)}
 .note{font-size:13px;color:var(--mut);margin:10px 0 0}
+.search{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);margin-top:12px;min-height:48px}
 details{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
-summary{cursor:pointer;font-weight:600;color:var(--g);min-height:32px}
-textarea.search{font-size:16px;resize:vertical}
+summary{cursor:pointer;font-weight:600;color:var(--gl);min-height:32px}
+textarea.search{resize:vertical}
+.pick{display:grid;gap:14px;margin-top:20px}
+.pick button{display:flex;align-items:center;gap:16px;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px}
+.pick button svg{flex:none;border-radius:6px}
+.pick b{display:block;font-size:20px;line-height:1.2;color:var(--ink)}
+.pick span{font-size:15px;color:var(--mut)}
+.pick button:first-child{border-color:var(--b)}
+.pick button:last-child{border-color:var(--g)}
 </style>
 <main class="wrap">
+<section id="welcome" class="hidden">
+  <div class="panel" style="text-align:center">
+    <h2 style="font-size:20px;margin:6px 0">Choose your language · Escolha o seu idioma</h2>
+  </div>
+  <div class="pick">
+    <button type="button" data-ui="en"><span id="wUS"></span><span><b>I speak English</b><span>Learn Portuguese · menus in English</span></span></button>
+    <button type="button" data-ui="pt"><span id="wBR"></span><span><b>Eu falo português</b><span>Aprender inglês · menus em português</span></span></button>
+  </div>
+</section>
+
 <section id="home" class="hidden">
   <div class="panel">
-    <h2>Your progress</h2>
+    <h2 data-t="progress"></h2>
     <div class="stats" id="stats"></div>
-    <p class="note" id="sync">Checking where your progress can be saved…</p>
-    <details id="backup"><summary>Back up or restore progress</summary>
-      <p class="note">Copy your progress code and keep it somewhere safe (Notes, a text to yourself). Paste it back here to restore your progress on any device.</p>
-      <div class="big"><button class="ter" id="copyBtn" type="button">Copy progress code</button></div>
-      <textarea class="search" id="restoreIn" rows="3" placeholder="Paste a progress code here" aria-label="Progress code to restore"></textarea>
-      <div class="big"><button class="ter" id="restoreBtn" type="button">Restore</button></div>
+    <p class="note" id="sync"></p>
+    <details id="backup"><summary data-t="backupTitle"></summary>
+      <p class="note" data-t="backupHelp"></p>
+      <div class="big"><button class="ter" id="copyBtn" type="button" data-t="copyCode"></button></div>
+      <textarea class="search" id="restoreIn" rows="3" aria-label="Progress code"></textarea>
+      <div class="big"><button class="ter" id="restoreBtn" type="button" data-t="restore"></button></div>
       <p class="note" id="backupMsg" role="status"></p>
     </details>
   </div>
   <div class="panel">
-    <div class="lbl">Words</div>
+    <div class="lbl" data-t="words"></div>
     <div class="chips" id="collChips"></div>
-    <div class="lbl">Which words</div>
+    <div class="lbl" data-t="whichWords"></div>
     <div class="chips" id="rangeChips"></div>
     <div id="customBox" class="hidden">
-      <input class="search" id="rangeIn" type="text" placeholder="Type word numbers, e.g. 201-300" aria-label="Word numbers to study" autocomplete="off">
-      <p class="note" id="rangeHelp">Use a dash for a range. Separate several with commas: 1-50, 120-150, 300.</p>
+      <input class="search" id="rangeIn" type="text" autocomplete="off" aria-label="Word numbers">
+      <p class="note" data-t="rangeHelp"></p>
     </div>
-    <div class="lbl">Direction</div>
+    <div class="lbl" data-t="direction"></div>
     <div class="chips" id="dirChips"></div>
-    <div class="lbl">Questions per round</div>
+    <div class="lbl" data-t="perRound"></div>
     <div class="chips" id="lenChips"></div>
     <div id="lenBox" class="hidden">
-      <input class="search" id="lenIn" type="number" min="1" max="1000" inputmode="numeric" placeholder="How many cards? e.g. 15" aria-label="Cards per round" autocomplete="off">
+      <input class="search" id="lenIn" type="number" min="1" max="1000" inputmode="numeric" autocomplete="off" aria-label="Cards per round">
     </div>
     <p class="note" id="poolNote"></p>
   </div>
   <div class="big">
-    <button class="pri" id="quizBtn" type="button">Start quiz</button>
-    <button class="sec" id="flashBtn" type="button">Flashcards</button>
-    <button class="ter" id="browseBtn" type="button">Word list</button>
+    <button class="pri" id="quizBtn" type="button" data-t="startQuiz"></button>
+    <button class="sec" id="flashBtn" type="button" data-t="flashcards"></button>
+    <button class="ter" id="browseBtn" type="button" data-t="wordList"></button>
   </div>
 </section>
 
 <style>
 .top{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mut)}
 .top .bar{flex:1;margin:0;background:var(--line)}
-.top .bar i{background:var(--g)}
-.card{position:relative;background:var(--card);border:2.5px solid var(--g);border-radius:18px;padding:22px 18px 46px;margin-top:14px;text-align:center;min-height:220px;display:flex;flex-direction:column;justify-content:center}
+.top .bar i{background:var(--gl)}
+.card{position:relative;background:var(--card);border:2.5px solid var(--g);border-radius:18px;padding:22px 18px 46px;margin-top:14px;text-align:center;min-height:200px;display:flex;flex-direction:column;justify-content:center}
 .card.en{border-color:var(--b)}
-.card .hw{font-size:clamp(28px,8vw,44px);line-height:1.05;font-weight:700;color:var(--g);text-transform:uppercase;overflow-wrap:anywhere}
+.card .hw{font-size:clamp(28px,8vw,44px);line-height:1.05;font-weight:700;color:var(--gl);text-transform:uppercase;overflow-wrap:anywhere;padding:0 30px}
 .card.en .hw{color:var(--bd);font-size:clamp(24px,6.5vw,36px)}
-.card .pr{font-style:italic;color:var(--g);margin-top:4px}
-.card .foot{position:absolute;left:14px;right:14px;bottom:10px;display:flex;align-items:center;justify-content:space-between;font-size:11px;letter-spacing:.12em;color:var(--g);font-weight:600}
-.card.en .foot{color:var(--b)}
+.card .pr{font-style:italic;color:var(--gl);margin-top:4px}
+.card .foot{position:absolute;left:14px;right:14px;bottom:10px;display:flex;align-items:center;justify-content:space-between;font-size:11px;letter-spacing:.12em;color:var(--gl);font-weight:600}
+.card.en .foot{color:var(--bl)}
 .card .foot svg{position:absolute;left:50%;transform:translateX(-50%);bottom:0}
-.card .foot em{font-style:normal;letter-spacing:0;font-weight:400;opacity:.7}
-.say{position:absolute;top:8px;right:8px;width:44px;border-radius:22px;color:var(--g)}
+.card .foot em{font-style:normal;letter-spacing:0;font-weight:400;opacity:.75}
+.say{position:absolute;top:8px;right:8px;width:44px;border-radius:22px;color:var(--gl)}
+.card.en .say{color:var(--bl)}
 .say svg{display:block;margin:auto}
+.ex{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.ex p,.sense p{margin:0;color:var(--ink)}
+.ex p+p{margin-top:4px}
+.nt{font-size:14px;font-style:italic;color:var(--bl);margin-top:4px}
+.sense{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 0}
+.sense+.sense{border-top:1px solid var(--line)}
+.sense .t{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center}
+.pill.gp{border-color:var(--g);color:var(--gl);background:var(--gt);font-size:12px;padding:0 8px}
+.pill{border:1.5px solid var(--b);color:var(--bl);background:var(--bt);border-radius:12px;padding:1px 10px;font-size:13px;font-weight:600}
+.sense b{font-size:20px;color:var(--bd);text-transform:uppercase}
+.sense p{font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:14px;text-align:left}
+.cell{display:flex;border:1.5px solid var(--g);border-radius:8px;overflow:hidden;font-size:14px;min-height:34px}
+.cell span{background:var(--g);color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.06em;width:72px;flex:none;display:grid;place-items:center;text-transform:uppercase;text-align:center;padding:0 4px}
+.cell b{flex:1;display:grid;place-items:center;font-weight:600;padding:4px;text-align:center}
+.pnote{font-size:13px;font-style:italic;color:var(--gl);margin-top:8px}
 .choices{display:grid;gap:10px;margin-top:14px}
 .choices button{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 16px;text-align:left;font-size:17px;font-weight:500;min-height:56px;display:flex;align-items:center;gap:12px}
 .choices button i{flex:none;width:28px;height:28px;border-radius:14px;background:var(--bt);color:var(--bd);font-style:normal;font-size:14px;font-weight:700;display:grid;place-items:center}
-.choices button.ok{border-color:var(--g);background:var(--gt)}
+.choices button.ok{border-color:var(--gl);background:var(--gt)}
 .choices button.ok i{background:var(--g);color:#fff}
 .choices button.no{border-color:var(--red)}
 .choices button.no i{background:var(--red);color:#fff}
 .choices button:disabled{cursor:default;opacity:1}
 .choices button.dim{opacity:.55}
 .verdict{margin-top:14px;font-weight:700;font-size:18px}
-.verdict.ok{color:var(--g)}.verdict.no{color:var(--red)}
+.verdict.ok{color:var(--gl)}.verdict.no{color:var(--red)}
+.fl{margin-top:14px;cursor:pointer}
+.fl .card{margin-top:0}
+.hint{text-align:center;font-size:13px;color:var(--mut);margin-top:8px}
 </style>
 <section id="quiz" class="hidden">
   <div class="top"><span id="qCount"></span><div class="bar"><i id="qBar"></i></div><span id="qScore"></span></div>
@@ -145,120 +184,176 @@ textarea.search{font-size:16px;resize:vertical}
   <div id="qAfter" class="hidden">
     <div class="verdict" id="verdict"></div>
     <div id="qBack"></div>
-    <div class="big"><button class="pri" id="nextBtn" type="button">Next</button></div>
+    <div class="big"><button class="pri" id="nextBtn" type="button" data-t="next"></button></div>
   </div>
 </section>
 
-<style>
-.back .ex{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
-.back .ex p{margin:0}
-.back .ex .y{font-style:italic;color:var(--b);margin-top:2px}
-.back .nt{font-size:14px;font-style:italic;color:var(--b);margin-top:4px}
-.sense{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 0}
-.sense+.sense{border-top:1px solid var(--line)}
-.sense .t{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center}
-.pill{border:1.5px solid var(--b);color:var(--b);background:var(--bt);border-radius:12px;padding:1px 10px;font-size:13px;font-weight:600}
-.sense b{font-size:20px;color:var(--bd);text-transform:uppercase}
-.sense p{margin:0;font-size:15px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:14px;text-align:left}
-.cell{display:flex;border:1.5px solid var(--g);border-radius:8px;overflow:hidden;font-size:14px;min-height:34px}
-.cell span{background:var(--g);color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.06em;width:68px;flex:none;display:grid;place-items:center;text-transform:uppercase;text-align:center;padding:0 4px}
-.cell b{flex:1;display:grid;place-items:center;font-weight:600;padding:4px;text-align:center}
-.pnote{font-size:13px;font-style:italic;color:var(--g);margin-top:8px}
-.fl{perspective:1200px;margin-top:14px;cursor:pointer}
-.fl .card{margin-top:0}
-.hint{text-align:center;font-size:13px;color:var(--mut);margin-top:8px}
-</style>
 <section id="flash" class="hidden">
   <div class="top"><span id="fCount"></span><div class="bar"><i id="fBar"></i></div><span id="fScore"></span></div>
   <div class="fl" id="fCard" role="button" tabindex="0" aria-label="Flip card"></div>
-  <p class="hint" id="fHint">Tap the card to flip it</p>
+  <p class="hint" id="fHint"></p>
   <div class="big hidden" id="fBtns">
-    <button class="ter" id="missBtn" type="button">Still learning</button>
-    <button class="pri" id="gotBtn" type="button">Got it</button>
+    <button class="ter" id="missBtn" type="button" data-t="stillLearning"></button>
+    <button class="pri" id="gotBtn" type="button" data-t="gotIt"></button>
   </div>
 </section>
 
 <style>
-.search{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);margin-top:16px;min-height:48px}
 .list{margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .list button{display:flex;width:100%;text-align:left;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);align-items:center}
 .list button:last-child{border-bottom:0}
-.list .w{font-weight:600;color:var(--g);flex:0 0 42%}
+.list .w{font-weight:600;flex:0 0 40%}
+.list .wp{color:var(--gl)}
+.list .we{color:var(--bl)}
 .list .m{flex:1;color:var(--mut);font-size:15px}
 .list .num{flex:none;width:2.6em;font-size:13px;color:var(--mut);text-align:right}
 .list .dot{flex:none;width:10px;height:10px;border-radius:5px;background:var(--line)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.row .lbl{margin:0}
+.done{text-align:center}
+.done .score{font-size:56px;font-weight:700;color:var(--gl);line-height:1}
 </style>
 <section id="browse" class="hidden">
-  <input class="search" id="q" type="search" placeholder="Search Portuguese, English or a number" aria-label="Search words" autocomplete="off">
+  <input class="search" id="q" type="search" autocomplete="off" aria-label="Search">
+  <div class="row"><span class="lbl" data-t="show"></span><div class="chips" id="listChips"></div></div>
   <p class="note" id="bNote"></p>
   <div class="list" id="list"></div>
   <div id="bCard"></div>
 </section>
 
-<style>
-.done{text-align:center}
-.done .score{font-size:56px;font-weight:700;color:var(--g);line-height:1}
-.miss{text-align:left}
-</style>
 <section id="done" class="hidden">
   <div class="panel done">
     <div class="score" id="dScore"></div>
     <p id="dText"></p>
   </div>
-  <div class="panel miss" id="dMiss"></div>
+  <div class="panel" id="dMiss"></div>
   <div class="big">
-    <button class="pri" id="againBtn" type="button">Another round</button>
-    <button class="ter" id="home2Btn" type="button">Home</button>
+    <button class="pri" id="againBtn" type="button" data-t="again"></button>
+    <button class="ter" id="home2Btn" type="button" data-t="home"></button>
   </div>
 </section>
-<p class="note" id="loadMsg" style="text-align:center">Loading words…</p>
-<p class="note" style="text-align:center;margin:28px 0 0">Offline edition · Fira Sans font under the SIL Open Font License (see OFL.txt)</p>
+<p class="note" id="loadMsg" style="text-align:center">Loading… · Carregando…</p>
+<p class="note" style="text-align:center;margin:28px 0 0"><span id="offNote">Offline edition</span> · Fira Sans (SIL Open Font License, OFL.txt)</p>
 </main>
 
 <script>
 {
+const OFFLINE = true;
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const rich = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<span class="hl">$1</span>');
-const BR = '<rect width="42" height="30" rx="3" fill="#009C3B"/><path d="M21 4 38 15 21 26 4 15Z" fill="#FFDF00"/><circle cx="21" cy="15" r="6.6" fill="#002776"/><path d="M14.6 13.6c4.2-.9 9-.2 12.8 2" stroke="#fff" stroke-width="1.3" fill="none"/>';
+const rich = (s, cls) => esc(s).replace(/\*\*(.+?)\*\*/g, `<span class="${cls}">$1</span>`);
+const plain = s => String(s ?? "").replace(/\*\*/g, "");
+
+/* ---------- flags ---------- */
+const BR = '<rect width="42" height="30" rx="3" fill="#009C3B"/><path d="M21 4 38 15 21 26 4 15Z" fill="#FFDF00"/><circle cx="21" cy="15" r="6.6" fill="#002776"/><path d="M14.6 16.6Q20.5 12.3 27.5 15.4" stroke="#fff" stroke-width="1.3" fill="none"/>';
 const US = '<rect width="42" height="30" rx="3" fill="#B22234"/>' + [1,3,5,7,9,11].map(i=>`<rect y="${i*30/13}" width="42" height="${30/13}" fill="#fff"/>`).join("") + '<rect width="18" height="16.15" fill="#3C3B6E"/>' + [0,1,2,3].map(r=>[0,1,2,3,4].map(c=>`<circle cx="${2.2+c*3.4+(r%2)*1.7}" cy="${2.4+r*3.8}" r=".75" fill="#fff"/>`).join("")).join("");
 const flag = (k, w=34) => `<svg width="${w}" height="${w*30/42}" viewBox="0 0 42 30" aria-hidden="true">${k==="br"?BR:US}</svg>`;
-$("hflag").innerHTML = BR;
+$("wUS").innerHTML = flag("us", 56); $("wBR").innerHTML = flag("br", 56);
 const SPK = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>';
 const TYPE = {n:"SUBSTANTIVO", a:"ADJETIVO", v:"VERBO"}, TYPE_EN = {n:"NOUN", a:"ADJECTIVE", v:"VERB"};
-const COLLS = [["all","All"],["n","Nouns"],["a","Adjectives"],["v","Verbs"]];
-const RANGES = [["all","All 1,000"],["0","1–100"],["1","101–250"],["2","251–500"],["3","501–1,000"],["custom","Choose numbers"],["weak","Words I miss"]];
-const RANGE_IDX = [[0,100],[100,250],[250,500],[500,1000]];
-const DIRS = [["pe","Portuguese → English"],["ep","English → Portuguese"],["mix","Mixed"]];
-const LENS = [["10","10"],["20","20"],["50","50"],["custom","Other"]];
+
+/* ---------- interface text in both languages ---------- */
+const T = {
+en: {
+  subtitle: "3000 common verbs, adjectives and nouns", home: "Home", switchTo: "PT", switchLabel: "Mudar para português",
+  progress: "Your progress", words: "Words", whichWords: "Which words", direction: "Direction", perRound: "Cards per round",
+  coll: {all:"All", n:"Nouns", a:"Adjectives", v:"Verbs"},
+  ranges: {all:"All 1,000", 0:"1–100", 1:"101–250", 2:"251–500", 3:"501–1,000", custom:"Choose numbers", weak:"Words I miss"},
+  dirs: {pe:"Portuguese → English", ep:"English → Portuguese", mix:"Mixed"},
+  other: "Other", rangePh: "Type word numbers, e.g. 201-300", lenPh: "How many cards? e.g. 15",
+  rangeHelp: "Use a dash for a range. Separate several with commas: 1-50, 120-150, 300.",
+  startQuiz: "Start quiz", flashcards: "Flashcards", wordList: "Word list", next: "Next",
+  stillLearning: "Still learning", gotIt: "Got it", again: "Another round", show: "Show",
+  learned: "learned", seen: "seen", statNames: {n:"Nouns", a:"Adjectives", v:"Verbs"},
+  poolCount: n => `${n} words in this selection.`, poolAll: " (those numbers from each of the three lists)",
+  learnedRule: "A word counts as learned after 3 right answers in a row.",
+  roundInfo: n => ` Each round: ${n} cards. New words come first; words you get right move to the back of the line.`,
+  typeNumbers: "Type the word numbers you want to study.", badRange: "Couldn't read that. Use numbers from 1 to 1000, like 201-300.",
+  noWeak: "No missed words yet. Take a quiz first.", weakCount: n => `${n} words you've been missing.`, typeLen: "Type how many cards you want in each round.",
+  right: n => `${n} right`, known: n => `${n} known`, correct: "Certo! ✓", wrong: "Not quite. Here's the card:",
+  tapFlip: "Tap the card to flip it", tapBack: "Tap to flip back",
+  perfect: "Perfeito! Every answer right.", good: "Muito bem! The words you missed will come back soon.", keep: "Keep going! The words you missed will come back soon.",
+  review: "Words to review", searchPh: "Search Portuguese, English or a number",
+  listPE: "Portuguese first", listEP: "English first", listNum: "By number", listAZ: "A–Z",
+  listNote: (n, more) => `${n} words${more ? " (showing the first 150; search to narrow it down)" : ""}. Green dot = learned, gold = seen.`,
+  backToList: "Back to the list",
+  gender: "gender", plural: "plural", feminine: "feminine", g: {"Masculine":"Masculine","Feminine":"Feminine","Masc. or Fem.":"Masc. or Fem.","Depends on meaning":"Depends on meaning"},
+  backupTitle: "Back up or restore progress", backupHelp: "Copy your progress code and keep it somewhere safe (Notes, a text to yourself). Paste it back here to restore your progress on any device.",
+  copyCode: "Copy progress code", restore: "Restore", restorePh: "Paste a progress code here",
+  nothingYet: "Nothing to back up yet: answer a few words first.", copied: n => `Copied progress for ${n} words. Paste it somewhere safe.`,
+  copyManual: "Couldn't copy automatically. The code is in the box: select it all and copy it.",
+  badCode: "That doesn't look like a progress code from this app.", noProgress: "No progress found in that code.", restored: n => `Restored progress for ${n} words.`,
+  sAccount: "Progress is saved to your Claude account, so it follows you to other devices.",
+  sNoAccess: "Progress is saved only in this browser. To save it to your account, the app's owner needs to share it with you as an Editor. Back up your progress below to be safe.",
+  sDevice: "Progress is saved only in this browser. If it disappears, use the backup below.",
+  sNone: "This browser isn't letting the app save progress, so it resets when you close it. Use the backup below before you close the app.",
+  sPhone: "Progress is saved on this phone. Back it up now and then in case you delete the app.",
+  loadFail: "The word list couldn't load. Try reloading the page.", offline: "Offline edition",
+},
+pt: {
+  subtitle: "3000 verbos, adjetivos e substantivos comuns", home: "Início", switchTo: "EN", switchLabel: "Switch to English",
+  progress: "Seu progresso", words: "Palavras", whichWords: "Quais palavras", direction: "Direção", perRound: "Cartões por rodada",
+  coll: {all:"Todas", n:"Substantivos", a:"Adjetivos", v:"Verbos"},
+  ranges: {all:"Todas as 1.000", 0:"1–100", 1:"101–250", 2:"251–500", 3:"501–1.000", custom:"Escolher números", weak:"Palavras que eu erro"},
+  dirs: {ep:"Inglês → Português", pe:"Português → Inglês", mix:"Misturado"},
+  other: "Outro", rangePh: "Digite os números, ex.: 201-300", lenPh: "Quantos cartões? ex.: 15",
+  rangeHelp: "Use hífen para um intervalo. Separe vários com vírgulas: 1-50, 120-150, 300.",
+  startQuiz: "Começar teste", flashcards: "Cartões", wordList: "Lista de palavras", next: "Próxima",
+  stillLearning: "Ainda aprendendo", gotIt: "Acertei", again: "Outra rodada", show: "Mostrar",
+  learned: "aprendidos", seen: "vistos", statNames: {n:"Substantivos", a:"Adjetivos", v:"Verbos"},
+  poolCount: n => `${n} palavras nesta seleção.`, poolAll: " (esses números em cada uma das três listas)",
+  learnedRule: "Uma palavra conta como aprendida depois de 3 acertos seguidos.",
+  roundInfo: n => ` Cada rodada: ${n} cartões. Palavras novas vêm primeiro; as que você acerta vão para o fim da fila.`,
+  typeNumbers: "Digite os números das palavras que quer estudar.", badRange: "Não entendi. Use números de 1 a 1000, como 201-300.",
+  noWeak: "Nenhuma palavra errada ainda. Faça um teste primeiro.", weakCount: n => `${n} palavras que você tem errado.`, typeLen: "Digite quantos cartões quer em cada rodada.",
+  right: n => `${n} certas`, known: n => `${n} sei`, correct: "Correct! ✓", wrong: "Quase. Veja o cartão:",
+  tapFlip: "Toque no cartão para virar", tapBack: "Toque para virar de volta",
+  perfect: "Perfect! Acertou tudo.", good: "Great job! As palavras que você errou vão voltar em breve.", keep: "Keep going! As palavras que você errou vão voltar em breve.",
+  review: "Palavras para revisar", searchPh: "Busque em inglês, português ou por número",
+  listPE: "Português primeiro", listEP: "Inglês primeiro", listNum: "Por número", listAZ: "A–Z",
+  listNote: (n, more) => `${n} palavras${more ? " (mostrando as primeiras 150; busque para filtrar)" : ""}. Ponto verde = aprendida, dourado = vista.`,
+  backToList: "Voltar à lista",
+  gender: "gênero", plural: "plural", feminine: "feminino", g: {"Masculine":"Masculino","Feminine":"Feminino","Masc. or Fem.":"Masc. ou fem.","Depends on meaning":"Depende do sentido"},
+  backupTitle: "Fazer backup ou restaurar o progresso", backupHelp: "Copie o código do seu progresso e guarde em um lugar seguro (Notas, uma mensagem para você mesmo). Cole aqui para restaurar o progresso em qualquer aparelho.",
+  copyCode: "Copiar código do progresso", restore: "Restaurar", restorePh: "Cole um código de progresso aqui",
+  nothingYet: "Ainda não há nada para salvar: responda algumas palavras primeiro.", copied: n => `Progresso de ${n} palavras copiado. Guarde em um lugar seguro.`,
+  copyManual: "Não consegui copiar automaticamente. O código está na caixa: selecione tudo e copie.",
+  badCode: "Isso não parece um código de progresso deste app.", noProgress: "Nenhum progresso encontrado nesse código.", restored: n => `Progresso de ${n} palavras restaurado.`,
+  sAccount: "O progresso fica salvo na sua conta Claude e acompanha você em outros aparelhos.",
+  sNoAccess: "O progresso fica salvo só neste navegador. Para salvar na sua conta, o dono do app precisa compartilhá-lo com você como Editor. Faça backup abaixo por segurança.",
+  sDevice: "O progresso fica salvo só neste navegador. Se ele sumir, use o backup abaixo.",
+  sNone: "Este navegador não deixa o app salvar o progresso, então ele some quando você fecha. Use o backup abaixo antes de fechar o app.",
+  sPhone: "O progresso fica salvo neste celular. Faça backup de vez em quando, caso apague o app.",
+  loadFail: "Não foi possível carregar a lista. Tente recarregar a página.", offline: "Versão offline",
+}};
+const L = () => T[S.ui] || T.en;
+const nf = n => n.toLocaleString(S.ui === "pt" ? "pt-BR" : "en-US");
+
+const RANGE_KEYS = ["all","0","1","2","3","custom","weak"], RANGE_IDX = [[0,100],[100,250],[250,500],[500,1000]];
+const LENS = ["10","20","50","custom"];
 const roundLen = () => S.len === "custom" ? Math.max(1, Math.min(1000, parseInt(S.lenN, 10) || 0)) : +S.len;
 
-let CARDS = [], BY = {}, P = {}, S = {coll:"all", range:"all", dir:"pe", len:"10", custom:"", lenN:""};
+let CARDS = [], BY = {}, P = {}, S = {ui:"", coll:"all", range:"all", dir:"pe", len:"10", custom:"", lenN:"", list:"", sort:"num"};
 try { Object.assign(S, JSON.parse(localStorage.getItem("ptc-settings") || "{}")); } catch (e) {}
 try { P = JSON.parse(localStorage.getItem("ptc-progress") || "{}"); } catch (e) {}
+const saveS = () => { try { localStorage.setItem("ptc-settings", JSON.stringify(S)); } catch (e) {} };
 
-/* ---------- progress: box 0–5 (Leitner), seen, right, time ---------- */
+/* ---------- progress: box 0–5, times seen, times right, last time ---------- */
 const rec = id => P[id] || [0,0,0,0];
 function mark(id, ok) {
   const r = rec(id).slice();
   r[0] = ok ? Math.min(5, r[0] + 1) : 0; r[1]++; if (ok) r[2]++; r[3] = Date.now();
   P[id] = r; save();
 }
-let dbApi = null, uid = null, dbReady = false, saveTimer = null, writing = false, pending = false, canWrite = true;
-const OFFLINE = true;
+let dbApi = null, uid = null, dbReady = false, saveTimer = null, writing = false, pending = false, where = "device";
 let localOK = false;
 try { localStorage.setItem("ptc-test", "1"); localOK = localStorage.getItem("ptc-test") === "1"; localStorage.removeItem("ptc-test"); } catch (e) {}
-function status(where) {
-  if (OFFLINE) { $("sync").textContent = localOK ? "Progress is saved on this phone. Back it up now and then in case you delete the app." : "This browser isn't letting the app save progress. Add the app to your Home Screen, or use the backup below."; if (!localOK) $("backup").open = true; return; }
-  $("sync").textContent = where === "account" ? "Progress is saved to your Claude account, so it follows you to other devices."
-    : localOK ? (where === "noaccess"
-        ? "Progress is saved only in this browser. To save it to your account, the app's owner needs to share it with you as a Contributor or Editor. Back up your progress below to be safe."
-        : "Progress is saved only in this browser. If it disappears, use the backup below.")
-    : "This browser isn't letting the app save progress, so it resets when you close it. Use the backup below before you close the app, or sign in to Claude.";
-  if (where !== "account" && localOK === false) $("backup").open = true;
+function status(w) {
+  if (w) where = w;
+  const t = L();
+  $("sync").textContent = !localOK && where !== "account" ? t.sNone : OFFLINE ? t.sPhone : t[{account:"sAccount", noaccess:"sNoAccess", device:"sDevice"}[where]];
+  if (!localOK && where !== "account") $("backup").open = true;
 }
-status("device");
 function save() {
   try { localStorage.setItem("ptc-progress", JSON.stringify(P)); } catch (e) {}
   clearTimeout(saveTimer); saveTimer = setTimeout(push, 1500);
@@ -275,13 +370,13 @@ async function push() {
     }
     status("account");
   } catch (e) {
-    if (e && e.code === "invalid_argument") { canWrite = false; dbReady = false; status("noaccess"); }
-    else status("device");
+    if (e && e.code === "invalid_argument") { dbReady = false; status("noaccess"); } else status("device");
   }
   writing = false;
   if (pending) { pending = false; push(); }
 }
 async function connect() {
+  if (OFFLINE) return;
   try {
     const user = await window.claude?.use?.("user");
     const db = await window.claude?.use?.("db");
@@ -307,37 +402,35 @@ async function connect() {
 }
 
 /* ---------- backup code ---------- */
-function code() {
-  return "PT1:" + Object.entries(P).map(([k, r]) => `${k}.${r[0]}.${r[1]}.${r[2]}.${Math.round(r[3] / 1000).toString(36)}`).join(",");
-}
+const code = () => "PT1:" + Object.entries(P).map(([k, r]) => `${k}.${r[0]}.${r[1]}.${r[2]}.${Math.round(r[3] / 1000).toString(36)}`).join(",");
 $("copyBtn").onclick = async () => {
-  const n = Object.keys(P).length;
-  if (!n) { $("backupMsg").textContent = "Nothing to back up yet: answer a few words first."; return; }
-  try { await navigator.clipboard.writeText(code()); $("backupMsg").textContent = `Copied progress for ${n} words. Paste it somewhere safe.`; }
-  catch (e) { $("restoreIn").value = code(); $("restoreIn").select(); $("backupMsg").textContent = "Couldn't copy automatically. The code is in the box: select it all and copy it."; }
+  const n = Object.keys(P).length, t = L();
+  if (!n) { $("backupMsg").textContent = t.nothingYet; return; }
+  try { await navigator.clipboard.writeText(code()); $("backupMsg").textContent = t.copied(n); }
+  catch (e) { $("restoreIn").value = code(); $("restoreIn").select(); $("backupMsg").textContent = t.copyManual; }
 };
 $("restoreBtn").onclick = () => {
-  const t = $("restoreIn").value.trim();
-  if (!t.startsWith("PT1:")) { $("backupMsg").textContent = "That doesn't look like a progress code from this app."; return; }
+  const s = $("restoreIn").value.trim(), t = L();
+  if (!s.startsWith("PT1:")) { $("backupMsg").textContent = t.badCode; return; }
   let n = 0;
-  for (const item of t.slice(4).split(",")) {
+  for (const item of s.slice(4).split(",")) {
     const m = item.trim().match(/^([NAV]-\d{4})\.(\d)\.(\d+)\.(\d+)\.([0-9a-z]+)$/);
     if (!m || !BY[m[1]]) continue;
     const r = [+m[2], +m[3], +m[4], parseInt(m[5], 36) * 1000];
     if (!P[m[1]] || r[3] > P[m[1]][3]) P[m[1]] = r;
     n++;
   }
-  if (!n) { $("backupMsg").textContent = "No progress found in that code."; return; }
+  if (!n) { $("backupMsg").textContent = t.noProgress; return; }
   $("restoreIn").value = ""; save(); renderHome();
-  $("backupMsg").textContent = `Restored progress for ${n} words.`;
+  $("backupMsg").textContent = t.restored(n);
 };
 
-/* ---------- pools ---------- */
+/* ---------- choosing words ---------- */
 function parseRange(txt) {
   const out = [];
   for (const part of String(txt).split(/[,;]+/)) {
-    const t = part.trim(); if (!t) continue;
-    const m = t.match(/^(\d+)\s*(?:-|–|—|to)\s*(\d+)$/i) || t.match(/^(\d+)$/);
+    const s = part.trim(); if (!s) continue;
+    const m = s.match(/^(\d+)\s*(?:-|–|—|to|a|até)\s*(\d+)$/i) || s.match(/^(\d+)$/);
     if (!m) return null;
     let a = +m[1], b = +(m[2] || m[1]); if (a > b) [a, b] = [b, a];
     if (a < 1 || b > 1000) return null;
@@ -347,15 +440,14 @@ function parseRange(txt) {
 }
 function pool() {
   let list = CARDS.filter(c => S.coll === "all" || c.c === S.coll);
-  if (S.range === "weak") return list.filter(c => P[c.id] && (P[c.id][0] < 2));
+  if (S.range === "weak") return list.filter(c => P[c.id] && P[c.id][0] < 2);
   if (S.range === "custom") { const r = parseRange(S.custom); return r ? list.filter(c => r.some(([a,b]) => c.i >= a && c.i < b)) : []; }
   if (S.range !== "all") { const [a,b] = RANGE_IDX[+S.range]; list = list.filter(c => c.i >= a && c.i < b); }
   return list;
 }
 function pick(list, n) {
-  /* Order: a few missed words first, then words not yet seen (in list order),
-     then words answered right, least recently seen first, so right answers
-     go to the back of the line and the next round brings fresh words. */
+  /* A few missed words first, then words not seen yet (in list order), then words
+     answered right, least recently seen first: right answers go to the back of the line. */
   n = Math.min(n, list.length);
   const missed = list.filter(c => P[c.id] && P[c.id][0] === 0).sort((a, b) => P[a.id][3] - P[b.id][3]);
   const fresh = list.filter(c => !P[c.id]);
@@ -374,117 +466,154 @@ function distractors(card, dir) {
   while (out.length < 3 && tries++ < 400) {
     const c = same[Math.floor(Math.random() * same.length)];
     const val = dir === "pe" ? c.e : c.w;
-    if (seen.has(val)) continue;
-    if ([...parts(c.e)].some(p => mine.has(p))) continue;
+    if (seen.has(val) || [...parts(c.e)].some(p => mine.has(p))) continue;
     seen.add(val); out.push(c);
   }
   return out;
 }
 
 /* ---------- card faces ---------- */
-function front(c, opts = {}) {
+const sayBtn = (text, lang) => `<button class="say" type="button" data-say="${esc(text)}" data-lang="${lang}" aria-label="Listen">${SPK}</button>`;
+function front(c, details) {
+  const t = L(), pt = S.ui === "pt";
   let body = "";
-  if (opts.details) {
+  if (details) {
     if (c.c === "v" && c.f) {
-      const L = ["eu","você","ele/ela","nós","vocês","eles/elas"];
-      body += `<div class="grid">${[0,3,1,4,2,5].map(i => `<div class="cell"><span>${L[i]}</span><b>${esc(c.f[i] || "—")}</b></div>`).join("")}</div>`;
+      const P6 = ["eu","você","ele/ela","nós","vocês","eles/elas"];
+      body += `<div class="grid">${[0,3,1,4,2,5].map(i => `<div class="cell"><span>${P6[i]}</span><b>${esc(c.f[i] || "—")}</b></div>`).join("")}</div>`;
     } else if (c.c === "a" && c.f) {
       const inv = c.f[0] === c.f[1] && c.f[2] === c.f[3];
       body += inv ? `<div class="grid"><div class="cell"><span>m / f</span><b>${esc(c.f[0] || "—")}</b></div><div class="cell"><span>plural</span><b>${esc(c.f[2] || "—")}</b></div></div>`
         : `<div class="grid">${[["masc.",0],["fem.",1],["masc. pl.",2],["fem. pl.",3]].map(([l,i]) => `<div class="cell"><span>${l}</span><b>${esc(c.f[i] || "—")}</b></div>`).join("")}</div>`;
     } else if (c.c === "n") {
-      body += `<div class="grid"><div class="cell"><span>gender</span><b>${esc(c.g || "—")}</b></div><div class="cell"><span>plural</span><b>${esc(c.pl || "—")}</b></div>${c.f ? `<div class="cell" style="grid-column:1/-1"><span>feminine</span><b>${esc(c.f)}</b></div>` : ""}</div>`;
+      body += `<div class="grid"><div class="cell"><span>${t.gender}</span><b>${esc(t.g[c.g] || c.g || "—")}</b></div><div class="cell"><span>${t.plural}</span><b>${esc(c.pl || "—")}</b></div>${c.f ? `<div class="cell" style="grid-column:1/-1"><span>${t.feminine}</span><b>${esc(c.f)}</b></div>` : ""}</div>`;
     }
-    if (c.pn) body += `<div class="pnote">${esc(c.pn)}</div>`;
+    const note = pt ? c.pp : c.pn;
+    if (note) body += `<div class="pnote">${esc(note)}</div>`;
   }
-  return `<div class="card"><button class="say" type="button" data-say="${esc(c.w)}" aria-label="Hear it">${SPK}</button>
-    <div class="hw">${esc(c.w)}</div><div class="pr">(${esc(c.p)})</div>${body}
+  /* Portuguese example sentence(s) only: the English ones live on the English side */
+  let ex;
+  if (c.s) {
+    const tagged = new Set(c.s.map(x => x.t)).size > 1;
+    ex = c.s.map(x => `<p>${tagged ? `<span class="pill gp">${esc(x.t)}</span> ` : ""}${rich(x.x, "hl")}</p>`).join("");
+  } else ex = `<p>${rich(c.x, "hl")}</p>`;
+  return `<div class="card">${sayBtn(c.w.replace(/^o\/a\s+/, ""), "pt-BR")}
+    <div class="hw">${esc(c.w)}</div>${pt ? "" : `<div class="pr">(${esc(c.p)})</div>`}${body}<div class="ex">${ex}</div>
     <div class="foot"><span>${TYPE[c.c]}</span>${flag("br")}<em>#${c.i + 1}</em></div></div>`;
 }
-function back(c) {
-  let inner;
-  if (c.s) {
-    inner = c.s.map(s => `<div class="sense"><div class="t"><span class="pill">${esc(s.t)}${s.p ? " · " + esc(s.p) : ""}</span><b>${esc(s.e)}</b></div><p>${rich(s.x)}</p><p class="y" style="font-style:italic;color:var(--b)">${esc(s.y)}</p></div>`).join("");
-  } else {
-    inner = `<div class="hw">${esc(c.e)}</div>${c.en ? `<div class="nt">${esc(c.en)}</div>` : ""}<div class="ex"><p>${rich(c.x)}</p><p class="y">${esc(c.y)}</p></div>`;
-  }
-  return `<div class="card en back">${inner}<div class="foot"><span>${TYPE_EN[c.c]}</span>${flag("us")}<em>#${c.i + 1}</em></div></div>`;
+const sayEn = c => c.e.split(/\s*[·\/]\s*/).map(s => s.replace(/\(.*?\)/g, "").trim()).filter(Boolean).join(", ");
+/* English side: English meaning(s) and English example sentence(s) only.
+   prompt = true is the quiz question side: no Portuguese tags or notes, so nothing gives the answer away. */
+function back(c, prompt) {
+  const pt = S.ui === "pt";
+  const inner = c.s
+    ? c.s.map(s => `<div class="sense"><div class="t">${prompt ? "" : `<span class="pill">${esc(s.t)}${s.p && !pt ? " · " + esc(s.p) : ""}</span>`}<b>${esc(s.e)}</b></div><p>${rich(s.y, "hle")}</p></div>`).join("")
+    : `<div class="hw">${esc(c.e)}</div>${c.en && !prompt ? `<div class="nt">${esc(c.en)}</div>` : ""}<div class="ex"><p>${rich(c.y, "hle")}</p></div>`;
+  return `<div class="card en">${sayBtn(sayEn(c), "en-US")}${inner}<div class="foot"><span>${TYPE_EN[c.c]}</span>${flag("us")}<em>#${c.i + 1}</em></div></div>`;
 }
-function enPrompt(c) {
-  return `<div class="card en"><div class="hw">${esc(c.e)}</div>${c.en ? `<div class="nt">${esc(c.en)}</div>` : ""}<div class="foot"><span>${TYPE_EN[c.c]}</span>${flag("us")}<em>#${c.i + 1}</em></div></div>`;
-}
+const enPrompt = c => back(c, true);
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-say]"); if (!b) return;
   e.stopPropagation();
   try {
-    const u = new SpeechSynthesisUtterance(b.dataset.say.replace(/^(o|a|os|as|o\/a)\s+/, m => m.includes("/") ? "" : m));
-    u.lang = "pt-BR"; u.rate = 0.9;
-    const v = speechSynthesis.getVoices().find(v => v.lang === "pt-BR") || speechSynthesis.getVoices().find(v => v.lang.startsWith("pt"));
+    const lang = b.dataset.lang, u = new SpeechSynthesisUtterance(b.dataset.say);
+    u.lang = lang; u.rate = 0.9;
+    const vs = speechSynthesis.getVoices();
+    const v = vs.find(v => v.lang === lang) || vs.find(v => v.lang.startsWith(lang.slice(0, 2)));
     if (v) u.voice = v;
     speechSynthesis.cancel(); speechSynthesis.speak(u);
   } catch (err) {}
 }, true);
 
 /* ---------- views ---------- */
-const VIEWS = ["home","quiz","flash","browse","done"];
+const VIEWS = ["welcome","home","quiz","flash","browse","done"];
 function show(v) {
   VIEWS.forEach(x => $(x).classList.toggle("hidden", x !== v));
-  $("homeBtn").classList.toggle("hidden", v === "home");
+  $("homeBtn").classList.toggle("hidden", v === "home" || v === "welcome");
+  $("langBtn").classList.toggle("hidden", v === "welcome");
   window.scrollTo(0, 0);
 }
-function chips(el, opts, key) {
-  $(el).innerHTML = opts.map(([v,l]) => `<button class="chip" type="button" data-v="${v}" aria-pressed="${S[key] === v}">${l}</button>`).join("");
-  $(el).onclick = e => { const b = e.target.closest("button"); if (!b) return; S[key] = b.dataset.v; try { localStorage.setItem("ptc-settings", JSON.stringify(S)); } catch (err) {} renderHome(); };
+function applyLang() {
+  const t = L();
+  document.documentElement.lang = S.ui === "pt" ? "pt-BR" : "en";
+  $("subtitle").textContent = t.subtitle;
+  $("homeBtn").textContent = t.home;
+  $("langBtn").textContent = t.switchTo; $("langBtn").setAttribute("aria-label", t.switchLabel);
+  document.querySelectorAll("[data-t]").forEach(el => { el.textContent = t[el.dataset.t]; });
+  $("rangeIn").placeholder = t.rangePh; $("lenIn").placeholder = t.lenPh;
+  $("restoreIn").placeholder = t.restorePh; $("q").placeholder = t.searchPh;
+  const off = document.getElementById("offNote"); if (off) off.textContent = t.offline;
+  status();
+}
+function setUI(ui) {
+  S.ui = ui; S.dir = ui === "pt" ? "ep" : "pe"; S.list = ""; saveS();
+  applyLang(); renderHome(); show("home");
+}
+$("welcome").onclick = e => { const b = e.target.closest("[data-ui]"); if (b) setUI(b.dataset.ui); };
+$("langBtn").onclick = () => {
+  const onHome = !$("home").classList.contains("hidden") || !$("welcome").classList.contains("hidden");
+  S.ui = S.ui === "pt" ? "en" : "pt";
+  S.dir = S.ui === "pt" ? "ep" : "pe"; S.list = ""; saveS(); applyLang(); renderHome();
+  if (onHome) show("home"); else if (!$("browse").classList.contains("hidden")) renderList();
+};
+function chips(el, keys, labels, key) {
+  $(el).innerHTML = keys.map(v => `<button class="chip" type="button" data-v="${v}" aria-pressed="${S[key] === v}">${esc(labels[v] ?? v)}</button>`).join("");
+  $(el).onclick = e => { const b = e.target.closest("button"); if (!b) return; S[key] = b.dataset.v; saveS(); renderHome(); };
 }
 function renderHome() {
-  chips("collChips", COLLS, "coll"); chips("rangeChips", RANGES, "range"); chips("dirChips", DIRS, "dir"); chips("lenChips", LENS, "len");
-  $("stats").innerHTML = [["n","Nouns"],["a","Adjectives"],["v","Verbs"]].map(([k,l]) => {
+  const t = L();
+  chips("collChips", ["all","n","a","v"], t.coll, "coll");
+  chips("rangeChips", RANGE_KEYS, t.ranges, "range");
+  chips("dirChips", S.ui === "pt" ? ["ep","pe","mix"] : ["pe","ep","mix"], t.dirs, "dir");
+  chips("lenChips", LENS, {custom: t.other}, "len");
+  $("stats").innerHTML = ["n","a","v"].map(k => {
     const set = CARDS.filter(c => c.c === k), learned = set.filter(c => rec(c.id)[0] >= 3).length, seen = set.filter(c => P[c.id]).length;
-    return `<div class="st"><b>${learned}</b><span>${l} learned<br>${seen} seen</span><div class="bar"><i style="width:${learned/10}%;background:var(--g)"></i><i style="width:${(seen-learned)/10}%;background:var(--gold)"></i></div></div>`;
+    return `<div class="st"><b>${nf(learned)}</b><span>${t.statNames[k]} ${t.learned}<br>${nf(seen)} ${t.seen}</span><div class="bar"><i style="width:${learned/10}%;background:var(--gl)"></i><i style="width:${(seen-learned)/10}%;background:var(--gold)"></i></div></div>`;
   }).join("");
-  const n = pool().length;
   $("customBox").classList.toggle("hidden", S.range !== "custom");
+  if (document.activeElement !== $("rangeIn")) $("rangeIn").value = S.custom || "";
   $("lenBox").classList.toggle("hidden", S.len !== "custom");
   if (document.activeElement !== $("lenIn")) $("lenIn").value = S.lenN || "";
-  if ($("rangeIn").value !== S.custom && document.activeElement !== $("rangeIn")) $("rangeIn").value = S.custom || "";
-  $("poolNote").textContent = S.range === "custom"
-    ? (!S.custom.trim() ? "Type the word numbers you want to study." : !parseRange(S.custom) ? "Couldn't read that. Use numbers from 1 to 1000, like 201-300." : `${n.toLocaleString()} words in this selection${S.coll === "all" ? " (those numbers from each of the three lists)" : ""}.`)
-    : S.range === "weak"
-    ? (n ? `${n} words you've been missing.` : "No missed words yet — take a quiz first.")
-    : `${n.toLocaleString()} words in this selection. A word counts as learned after 3 right answers in a row.`;
-  if (S.len === "custom" && !(parseInt(S.lenN, 10) > 0)) $("poolNote").textContent = "Type how many cards you want in each round.";
-  else if (n) $("poolNote").textContent += ` Each round: ${Math.min(roundLen(), n)} cards. New words come first; words you get right move to the back of the line.`;
-  $("quizBtn").disabled = $("flashBtn").disabled = !n || (S.len === "custom" && !(parseInt(S.lenN, 10) > 0));
+  const n = pool().length, lenBad = S.len === "custom" && !(parseInt(S.lenN, 10) > 0);
+  let note;
+  if (S.range === "custom") note = !S.custom.trim() ? t.typeNumbers : !parseRange(S.custom) ? t.badRange : t.poolCount(nf(n)) + (S.coll === "all" ? t.poolAll : "");
+  else if (S.range === "weak") note = n ? t.weakCount(nf(n)) : t.noWeak;
+  else note = t.poolCount(nf(n)) + " " + t.learnedRule;
+  if (lenBad) note = t.typeLen; else if (n) note += t.roundInfo(Math.min(roundLen(), n));
+  $("poolNote").textContent = note;
+  $("quizBtn").disabled = $("flashBtn").disabled = !n || lenBad;
 }
 
 /* ---------- quiz ---------- */
 let Q = null;
+const pickDir = () => S.dir === "mix" ? (Math.random() < .5 ? "pe" : "ep") : S.dir;
 function startQuiz() {
   const list = pick(pool(), roundLen()); if (!list.length) return;
   Q = {list, i: 0, right: 0, missed: [], requeued: new Set(), marked: new Set()};
   show("quiz"); askQ();
 }
 function askQ() {
-  const c = Q.list[Q.i], dir = S.dir === "mix" ? (Math.random() < .5 ? "pe" : "ep") : S.dir;
-  Q.dir = dir;
+  const c = Q.list[Q.i], t = L();
+  Q.dir = pickDir();
   $("qCount").textContent = `${Q.i + 1} / ${Q.list.length}`;
   $("qBar").style.width = `${Q.i / Q.list.length * 100}%`;
-  $("qScore").textContent = `${Q.right} right`;
-  $("qCard").innerHTML = dir === "pe" ? front(c) : enPrompt(c);
-  const opts = [c, ...distractors(c, dir)].sort(() => Math.random() - .5);
-  $("choices").innerHTML = opts.map((o, k) => `<button type="button" data-id="${o.id}"><i>${"ABCD"[k]}</i><span>${esc(dir === "pe" ? o.e : o.w)}</span></button>`).join("");
+  $("qScore").textContent = t.right(Q.right);
+  $("qCard").innerHTML = Q.dir === "pe" ? front(c, false) : enPrompt(c);
+  const opts = [c, ...distractors(c, Q.dir)].sort(() => Math.random() - .5);
+  $("choices").innerHTML = opts.map((o, k) => `<button type="button" data-id="${o.id}"><i>${"ABCD"[k]}</i><span>${esc(Q.dir === "pe" ? o.e : o.w)}</span></button>`).join("");
   $("qAfter").classList.add("hidden");
 }
 $("choices").onclick = e => {
   const b = e.target.closest("button"); if (!b || b.disabled) return;
-  const c = Q.list[Q.i], ok = b.dataset.id === c.id;
-  [...$("choices").children].forEach(x => { x.disabled = true; if (x.dataset.id === c.id) x.classList.add("ok"); else if (x === b) x.classList.add("no"); else x.classList.add("dim"); });
+  const c = Q.list[Q.i], ok = b.dataset.id === c.id, t = L();
+  [...$("choices").children].forEach(x => { x.disabled = true; x.classList.add(x.dataset.id === c.id ? "ok" : x === b ? "no" : "dim"); });
   if (!Q.marked.has(c.id)) { Q.marked.add(c.id); mark(c.id, ok); }
-  if (ok) Q.right++; else { if (!Q.missed.includes(c)) Q.missed.push(c); if (!Q.requeued.has(c.id)) { Q.requeued.add(c.id); Q.list.push(c); } }
-  $("qScore").textContent = `${Q.right} right`;
-  $("verdict").textContent = ok ? "Certo! ✓" : "Not quite — here's the card:";
+  if (ok) Q.right++;
+  else { if (!Q.missed.includes(c)) Q.missed.push(c); if (!Q.requeued.has(c.id)) { Q.requeued.add(c.id); Q.list.push(c); } }
+  $("qScore").textContent = t.right(Q.right);
+  $("verdict").textContent = ok ? t.correct : t.wrong;
   $("verdict").className = "verdict " + (ok ? "ok" : "no");
-  $("qBack").innerHTML = Q.dir === "pe" ? back(c) : front(c, {details: true});
+  $("qBack").innerHTML = Q.dir === "pe" ? back(c) : front(c, true);
   $("qAfter").classList.remove("hidden");
   $("nextBtn").focus({preventScroll: true});
   $("qAfter").scrollIntoView({behavior: "smooth", block: "nearest"});
@@ -495,17 +624,16 @@ $("nextBtn").onclick = () => { Q.i++; if (Q.i < Q.list.length) { askQ(); window.
 let F = null;
 function startFlash() {
   const list = pick(pool(), roundLen()); if (!list.length) return;
-  F = {list, i: 0, got: 0, missed: [], flipped: false, en: list.map(() => S.dir === "ep" || (S.dir === "mix" && Math.random() < .5))};
+  F = {list, i: 0, got: 0, missed: [], flipped: false, en: list.map(() => pickDir() === "ep")};
   show("flash"); drawFlash();
 }
 function drawFlash() {
-  const c = F.list[F.i];
+  const c = F.list[F.i], t = L();
   $("fCount").textContent = `${F.i + 1} / ${F.list.length}`;
   $("fBar").style.width = `${F.i / F.list.length * 100}%`;
-  $("fScore").textContent = `${F.got} known`;
-  const showEn = F.flipped !== F.en[F.i];
-  $("fCard").innerHTML = showEn ? back(c) : front(c, {details: true});
-  $("fHint").textContent = F.flipped ? "Tap to flip back" : "Tap the card to flip it";
+  $("fScore").textContent = t.known(F.got);
+  $("fCard").innerHTML = F.flipped !== F.en[F.i] ? back(c) : front(c, true);
+  $("fHint").textContent = F.flipped ? t.tapBack : t.tapFlip;
   $("fBtns").classList.toggle("hidden", !F.flipped);
 }
 const flip = () => { F.flipped = !F.flipped; drawFlash(); };
@@ -522,11 +650,16 @@ $("missBtn").onclick = () => rate(false);
 
 /* ---------- results ---------- */
 let last = "quiz";
+const enFirst = () => (S.list || (S.ui === "pt" ? "ep" : "pe")) === "ep";
+const rowHTML = c => {
+  const pw = `<span class="w wp">${esc(c.w)}</span>`, ew = `<span class="w we">${esc(c.e)}</span>`;
+  return enFirst() ? ew + `<span class="m">${esc(c.w)}</span>` : pw + `<span class="m">${esc(c.e)}</span>`;
+};
 function finish(r, n, missed, mode) {
-  last = mode;
+  const t = L(); last = mode;
   $("dScore").textContent = `${r} / ${n}`;
-  $("dText").textContent = r === n ? "Perfeito! Every answer right." : r / n >= .7 ? "Muito bem! Missed words will come back more often." : "Keep going — the words you missed will come back more often.";
-  $("dMiss").innerHTML = missed.length ? `<h2>Words to review</h2><div class="list">${missed.map(c => `<button type="button" data-open="${c.id}"><span class="w">${esc(c.w)}</span><span class="m">${esc(c.e)}</span></button>`).join("")}</div>` : "";
+  $("dText").textContent = r === n ? t.perfect : r / n >= .7 ? t.good : t.keep;
+  $("dMiss").innerHTML = missed.length ? `<h2>${esc(t.review)}</h2><div class="list">${missed.map(c => `<button type="button" data-open="${c.id}">${rowHTML(c)}</button>`).join("")}</div>` : "";
   $("dMiss").classList.toggle("hidden", !missed.length);
   show("done");
 }
@@ -534,47 +667,63 @@ $("againBtn").onclick = () => last === "quiz" ? startQuiz() : startFlash();
 
 /* ---------- word list ---------- */
 const norm = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const sortKey = c => norm(enFirst() ? c.e : c.w.replace(/^(o\/a|os|as|o|a)\s+/, ""));
+function renderListChips() {
+  const t = L(), dirNow = enFirst() ? "ep" : "pe";
+  $("listChips").innerHTML = [["pe", t.listPE], ["ep", t.listEP], ["num", t.listNum], ["az", t.listAZ]].map(([v, l]) =>
+    `<button class="chip" type="button" data-v="${v}" aria-pressed="${v === dirNow || v === S.sort}">${esc(l)}</button>`).join("");
+}
+$("listChips").onclick = e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const v = b.dataset.v;
+  if (v === "pe" || v === "ep") S.list = v; else S.sort = v;
+  saveS(); renderList();
+};
 function renderList() {
+  const t = L(); renderListChips();
   const q = norm($("q").value.trim());
   let list = CARDS.filter(c => S.coll === "all" || c.c === S.coll);
   if (/^\d+$/.test(q)) list = list.filter(c => c.i + 1 === +q);
   else if (q) list = list.filter(c => c.k.includes(q));
+  if (S.sort === "az") list = list.slice().sort((a, b) => sortKey(a).localeCompare(sortKey(b), S.ui === "pt" ? "pt" : "en"));
   const total = list.length; list = list.slice(0, 150);
-  $("bNote").textContent = `${total.toLocaleString()} words${total > 150 ? " — showing the first 150, search to narrow it down" : ""}. Green dot = learned, gold = seen.`;
+  $("bNote").textContent = t.listNote(nf(total), total > 150);
   $("list").innerHTML = list.map(c => { const b = rec(c.id)[0], seen = !!P[c.id];
-    return `<button type="button" data-open="${c.id}"><span class="dot" style="background:${b >= 3 ? "var(--g)" : seen ? "var(--gold)" : "var(--line)"}"></span><span class="num">${c.i + 1}</span><span class="w">${esc(c.w)}</span><span class="m">${esc(c.e)}</span></button>`; }).join("");
-  $("bCard").innerHTML = ""; $("list").classList.toggle("hidden", !list.length);
+    return `<button type="button" data-open="${c.id}"><span class="dot" style="background:${b >= 3 ? "var(--gl)" : seen ? "var(--gold)" : "var(--line)"}"></span><span class="num">${c.i + 1}</span>${rowHTML(c)}</button>`; }).join("");
+  $("list").classList.toggle("hidden", !list.length);
+  $("bCard").innerHTML = "";
 }
 $("q").oninput = renderList;
-$("lenIn").oninput = () => { S.lenN = $("lenIn").value; try { localStorage.setItem("ptc-settings", JSON.stringify(S)); } catch (err) {} renderHome(); };
-$("rangeIn").oninput = () => { S.custom = $("rangeIn").value; try { localStorage.setItem("ptc-settings", JSON.stringify(S)); } catch (err) {} renderHome(); };
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-open]"); if (!b) return;
-  const c = BY[b.dataset.open];
+  const c = BY[b.dataset.open], t = L();
   if ($("browse").classList.contains("hidden")) { show("browse"); $("q").value = ""; renderList(); }
   $("list").innerHTML = ""; $("list").classList.add("hidden"); $("bNote").textContent = "";
-  $("bCard").innerHTML = front(c, {details: true}) + back(c) + `<div class="big"><button class="ter" type="button" id="backList">Back to the list</button></div>`;
+  const both = enFirst() ? back(c) + front(c, true) : front(c, true) + back(c);
+  $("bCard").innerHTML = both + `<div class="big"><button class="ter" type="button" id="backList">${esc(t.backToList)}</button></div>`;
   $("backList").onclick = renderList;
   window.scrollTo(0, 0);
 });
 
+$("lenIn").oninput = () => { S.lenN = $("lenIn").value; saveS(); renderHome(); };
+$("rangeIn").oninput = () => { S.custom = $("rangeIn").value; saveS(); renderHome(); };
 $("quizBtn").onclick = startQuiz;
 $("flashBtn").onclick = startFlash;
 $("browseBtn").onclick = () => { show("browse"); renderList(); };
 $("homeBtn").onclick = $("home2Btn").onclick = () => { renderHome(); show("home"); };
-addEventListener("claude:export", e => e.detail.setRows("#list", CARDS.map(c => ({Card: c.id, Portuguese: c.w, Pronunciation: c.p, English: c.e}))));
+addEventListener("claude:export", e => e.detail.setRows("#list", CARDS.map(c => ({"#": c.i + 1, Portuguese: c.w, English: c.e, Type: TYPE_EN[c.c]}))));
 
+applyLang();
 fetch("cards.json").then(r => r.json()).then(d => {
   const count = {n:0, a:0, v:0};
   CARDS = d.map(c => (c.i = count[c.c]++, c.k = norm(c.w + " " + c.e), BY[c.id] = c, c));
   $("loadMsg").remove();
-  renderHome(); show("home");
+  if (S.ui) { applyLang(); renderHome(); show("home"); } else show("welcome");
+  connect();
   try { navigator.storage?.persist?.(); } catch (e) {}
-}).catch(() => { $("loadMsg").textContent = "The word list couldn't load. Try reloading the page."; });
+}).catch(() => { $("loadMsg").textContent = L().loadFail; });
 }
 </script>
-<script>
-if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
-</script>
+<script>if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));</script>
 </body>
 </html>
